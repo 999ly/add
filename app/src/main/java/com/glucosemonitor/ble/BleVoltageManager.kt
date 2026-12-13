@@ -173,8 +173,7 @@ class BleVoltageManager(
         val text = String(bytes, StandardCharsets.UTF_8)
         synchronized(lineBuffer) {
             for (ch in text) {
-                if (ch == '
-' || ch == '') {
+                if (ch == '\n' || ch == '\r') {
                     if (lineBuffer.isNotEmpty()) {
                         val line = lineBuffer.toString().trim()
                         lineBuffer.setLength(0)

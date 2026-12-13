@@ -224,13 +224,11 @@ class MainActivity : AppCompatActivity() {
             contentResolver.openOutputStream(uri)?.use { out ->
                 out.write(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()))
                 val sb = StringBuilder()
-                sb.append("时间,电压(V),来源
-")
+                sb.append("时间,电压(V),来源\n")
                 for (s in samples) {
                     val ts = fmt.format(Date(s.timestampMs))
                     val v = String.format(Locale.US, "%.4f", s.voltage)
-                    sb.append("$ts,$v,${s.source}
-")
+                    sb.append("$ts,$v,${s.source}\n")
                 }
                 out.write(sb.toString().toByteArray(Charsets.UTF_8))
             }
